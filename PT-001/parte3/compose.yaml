@@ -1,0 +1,16 @@
+services:
+  jupyter:
+    image: jupyter/datascience-notebook:x86_64-latest
+    container_name: jupyter-datascience
+    build: .
+    ports:
+      - "8888:8888"
+    volumes:
+      - ./:/home/jovyan
+    environment:
+      - JUPYTER_ENABLE_LAB=yes
+      - JUPYTER_TOKEN=parte3_jupyter_token
+    command: >
+      bash -c "pip install -r /home/jovyan/requirements.txt 2 || true &&
+               start-notebook.sh"
+    restart: unless-stopped
